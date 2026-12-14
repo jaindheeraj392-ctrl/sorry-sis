@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>I'm Sorry, Sis 💗</title>
+<style>
+:root{--pink:#ffd8e8;--lav:#e8ddff;--deep:#7c4d86;--ink:#533b61;--cream:#fffafd}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family: "Trebuchet MS",system-ui,sans-serif;color:var(--ink);background:linear-gradient(135deg,#fff0f6,#eee8ff);overflow-x:hidden}
+.bg-heart{position:fixed;bottom:-40px;opacity:.45;animation:float 10s linear infinite;pointer-events:none;font-size:22px}
+@keyframes float{to{transform:translateY(-115vh) rotate(25deg);opacity:0}}
+main{min-height:100vh;display:grid;place-items:center;padding:22px}
+.page{display:none;width:min(100%,680px);min-height:520px;padding:clamp(25px,6vw,54px);border:1px solid #fff;background:#ffffffd9;backdrop-filter:blur(10px);border-radius:30px;box-shadow:0 18px 60px #9d79b52b;text-align:center;position:relative;overflow:hidden}
+.page.active{display:flex;flex-direction:column;align-items:center;justify-content:center;animation:appear .55s ease}
+@keyframes appear{from{opacity:0;transform:translateY(16px) scale(.98)}to{opacity:1;transform:none}}
+.tag{font-size:.8rem;letter-spacing:2px;text-transform:uppercase;color:#a276a9;font-weight:800}
+h1{font-size:clamp(2.1rem,8vw,4rem);line-height:1.05;margin:15px 0;color:#87578e}
+h2{font-size:clamp(1.7rem,6vw,2.5rem);margin:10px 0 18px;color:#87578e}
+p{font-size:clamp(1rem,3.6vw,1.15rem);line-height:1.8;max-width:520px;margin:10px auto}
+.emoji{font-size:clamp(4rem,15vw,6.5rem);margin:12px 0;filter:drop-shadow(0 8px 8px #cda6d766)}
+button{border:0;border-radius:999px;padding:14px 25px;margin:12px 6px 0;background:linear-gradient(100deg,#f5a9ca,#c9b4ff);color:#553b65;font-size:1rem;font-weight:800;box-shadow:0 8px 18px #c89bc944;cursor:pointer;transition:.2s}
+button:hover{transform:translateY(-2px);filter:saturate(1.1)}
+button.secondary{background:#fff;color:#895f91;border:1px solid #ead8f1;box-shadow:none}
+.note{background:#fff7fb;border:1px dashed #e7b9d1;border-radius:20px;padding:20px 22px;margin:12px auto;max-width:520px}
+.signature{font-weight:800;color:#9865a0;margin-top:16px}
+.dots{display:flex;gap:7px;margin-top:24px}
+.dots span{width:7px;height:7px;border-radius:50%;background:#e7cce8}
+.dots span.on{width:22px;border-radius:10px;background:#b987c5}
+.gift{width:150px;height:115px;position:relative;margin:25px auto 10px;cursor:pointer;transition:.5s}
+.gift .box{position:absolute;bottom:0;width:150px;height:90px;border-radius:10px;background:linear-gradient(120deg,#f6a9cb,#c9a8f2);box-shadow:0 12px 20px #bd94c755}
+.gift .lid{position:absolute;top:12px;left:-8px;width:166px;height:28px;border-radius:8px;background:#f28fba;z-index:2;transition:.6s;transform-origin:left bottom}
+.gift .ribbon{position:absolute;left:65px;bottom:0;width:20px;height:90px;background:#fff0a8;z-index:1}
+.gift .bow{position:absolute;top:-4px;left:55px;width:42px;height:22px;border:8px solid #fff0a8;border-radius:50%;z-index:3}
+.gift.open .lid{transform:translate(-12px,-55px) rotate(-24deg)}
+.teddy{font-size:0;opacity:0;transform:translateY(35px);transition:.65s;margin-top:-8px}
+.teddy.show{font-size:5rem;opacity:1;transform:translateY(-12px)}
+.hidden-letter{opacity:0;max-height:0;overflow:hidden;transition:1s}
+.hidden-letter.show{opacity:1;max-height:180px}
+footer{font-size:.8rem;color:#ad91b5;margin-top:18px}
+@media(max-width:420px){.page{min-height:560px;border-radius:24px}.note{padding:16px}}
+</style>
+</head>
+<body>
+<div class="bg-heart" style="left:8%;animation-delay:0s">♡</div>
+<div class="bg-heart" style="left:27%;animation-delay:3s">✦</div>
+<div class="bg-heart" style="left:55%;animation-delay:1.5s">♡</div>
+<div class="bg-heart" style="left:82%;animation-delay:4s">♡</div>
+<main>
+<section class="page active" id="p1">
+ <div class="tag">A little message for you</div>
+ <div class="emoji">🥺💗</div>
+ <h1>Hey, Sis!</h1>
+ <p>I know things haven't felt right… but can you give me just a little moment?</p>
+ <button onclick="go(2)">Okay, tell me 💌</button>
+ <div class="dots"><span class="on"></span><span></span><span></span><span></span></div>
+</section>
+<section class="page" id="p2">
+ <div class="tag">From my heart</div>
+ <div class="emoji">🫶</div>
+ <h2>I'm really sorry.</h2>
+ <div class="note">
+  <p>I may not have handled things the right way, and I am sorry if my words or actions hurt you.</p>
+  <p>You matter to me, and I never want you to feel that you don't.</p>
+ </div>
+ <p>I can't change what happened, but I can learn from it and try to do better.</p>
+ <button onclick="go(3)">One more thing…</button>
+ <div class="dots"><span></span><span class="on"></span><span></span><span></span></div>
+</section>
+<section class="page" id="p3">
+ <div class="tag">A tiny surprise</div>
+ <h2>Something for you 🎁</h2>
+ <p>Tap the gift box and see what's inside…</p>
+ <div class="gift" id="gift" onclick="openGift()">
+  <div class="bow"></div><div class="lid"></div><div class="box"></div><div class="ribbon"></div>
+ </div>
+ <div class="teddy" id="teddy">🧸</div>
+ <div class="hidden-letter" id="letter">
+  <div class="note"><strong>Please forgive me?</strong><br>Sending you the biggest virtual teddy hug. 💗</div>
+  <button onclick="go(4)">Read my last message</button>
+ </div>
+ <div class="dots"><span></span><span></span><span class="on"></span><span></span></div>
+</section>
+<section class="page" id="p4">
+ <div class="tag">Always your sibling</div>
+ <div class="emoji">🌷💞</div>
+ <h2>You're special to me.</h2>
+ <div class="note">
+  <p>I'm not asking you to forget everything instantly. I just hope you'll give me a chance to make things better.</p>
+  <p>Whenever you're ready, I'm here to listen. No excuses — just a genuine sorry.</p>
+ </div>
+ <div class="signature">With love, always 💗</div>
+ <button onclick="go(1)">Read it again ↺</button>
+ <footer>Made with love, just for you.</footer>
+ <div class="dots"><span></span><span></span><span></span><span class="on"></span></div>
+</section>
+</main>
+<script>
+function go(n){
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ document.getElementById('p'+n).classList.add('active');
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+function openGift(){
+ document.getElementById('gift').classList.add('open');
+ document.getElementById('teddy').classList.add('show');
+ document.getElementById('letter').classList.add('show');
+}
+</script>
+</body>
+</html>
